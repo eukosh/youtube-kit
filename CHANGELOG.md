@@ -5,6 +5,13 @@ Notable changes in each release. Entries come from the
 The project uses [Semantic Versioning](https://semver.org/); until 1.0, minor versions may
 change command names, flags and JSON fields.
 
+## [0.8.1](https://github.com/eukosh/youtube-kit/compare/v0.8.0...v0.8.1) (2026-12-24)
+
+
+### Fixed
+
+* accept a numeric category_id in the MCP upload and update tools ([#33](https://github.com/eukosh/youtube-kit/issues/33)) ([a2df836](https://github.com/eukosh/youtube-kit/commit/a2df8365eaea5f37fff7b0a2fca95076196fb5d0))
+
 ## [0.8.0](https://github.com/eukosh/youtube-kit/compare/v0.7.3...v0.8.0) (2026-11-22)
 
 
