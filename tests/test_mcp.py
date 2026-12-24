@@ -84,6 +84,19 @@ async def test_breakdowns_accept_snake_case(mcp, api):
     assert result.structured_content["columns"] == ["traffic-source", "views"]
 
 
+async def test_category_id_can_be_a_number(mcp, api, tmp_path):
+    api.oauth.videos().list().execute.return_value = {"items": [{"id": "dQw4w9WgXcQ", "snippet": {}, "status": {}}]}
+    api.oauth.videos().update().execute.return_value = {"id": "dQw4w9WgXcQ"}
+    await mcp.call_tool("update_video", {"video": "dQw4w9WgXcQ", "category_id": 27})
+    assert api.oauth.videos().update.call_args.kwargs["body"]["snippet"]["categoryId"] == "27"
+
+    file = tmp_path / "clip.mp4"
+    file.write_bytes(b"x")
+    api.oauth.videos().insert().next_chunk.return_value = (None, {"id": "NEWVIDEO123"})
+    await mcp.call_tool("upload_video", {"file": str(file), "title": "Hi", "category_id": 27})
+    assert api.oauth.videos().insert.call_args.kwargs["body"]["snippet"]["categoryId"] == "27"
+
+
 async def test_comments_cannot_be_listed_as_rejected(mcp, api):
     # YouTube ignores that filter: channel-wide it returns published comments, per video none.
     with pytest.raises(ToolError, match="status"):
