@@ -32,6 +32,9 @@ UPLOAD_CHUNK_BYTES = 8 * 1024 * 1024
 UPLOAD_RETRIES = 5
 POLL_SECONDS = 10
 
+# IDs look like numbers, so MCP clients often send them as such.
+CategoryId = Annotated[str, Field(coerce_numbers_to_str=True)]
+
 
 @operation(quota=1, read_only=True, idempotent=True)
 def get_videos(videos: list[str]) -> list[Video]:
@@ -115,7 +118,7 @@ def upload_video(
     title: str,
     description: str = "",
     tags: list[str] | None = None,
-    category_id: str | None = None,
+    category_id: CategoryId | None = None,
     language: str | None = None,
     audio_language: str | None = None,
     privacy: Privacy = "private",
@@ -192,7 +195,7 @@ def update_video(
     title: str | None = None,
     description: str | None = None,
     tags: list[str] | None = None,
-    category_id: str | None = None,
+    category_id: CategoryId | None = None,
     language: str | None = None,
     audio_language: str | None = None,
     privacy: Privacy | None = None,
