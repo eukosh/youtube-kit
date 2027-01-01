@@ -23,7 +23,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "cyclopts>=4.22,<5",
+    "cyclopts>=4.22,<6",
     "fastmcp>=4.1,<5",
     "google-api-python-client>=2.199.0",
     "google-auth>=2.56",
